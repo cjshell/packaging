@@ -25,6 +25,8 @@ Follow the [AUR submission guide](https://wiki.archlinux.org/title/AUR_submissio
 
 ## Debian, Fedora, and Alpine Linux
 
+To install the published packages, follow the [installation guide](https://cjshell.github.io/cjsh/how-to/install/#package-managers).
+
 The build uses the static Linux binaries from [GitHub Releases](https://github.com/cjshell/cjsh/releases).
 It verifies both archives against [the pinned checksums](linux/SHA256SUMS) before it runs nFPM.
 
