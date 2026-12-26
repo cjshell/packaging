@@ -20,7 +20,7 @@ for cpu in x86_64 arm64; do
     if [ "$cpu" = x86_64 ]; then arch=amd64; fi
     dir="cjsh-v$version-linux-musl-$cpu"
     tar -xzf "$work/$dir.tar.gz" -C "$work"
-    cp nfpm.yaml "$work/$dir/"
+    cp nfpm.yaml post-install.sh pre-remove.sh "$work/$dir/"
     for format in deb rpm apk; do
         docker run --rm --network none --user "$(id -u):$(id -g)" \
             -v "$work/$dir:/src:ro" -v "$PWD/dist:/dist" -w /src \
