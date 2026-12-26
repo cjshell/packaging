@@ -20,13 +20,13 @@ jobs:
       - name: Check that the tag matches the package version
         run: test -f "linux/dist/cjsh_${GITHUB_REF_NAME#v}_amd64.deb"
       - run: ./linux/test.sh
-      - name: Install the Gemfury CLI
-        run: |
-          curl -fLsS --retry 3 -o "$RUNNER_TEMP/fury.deb" \
-            https://github.com/gemfury/cli/releases/download/v1.0.1/fury-cli_1.0.1_linux_amd64.deb
-          echo "1191f8759f68fcf4afb4ea9a2eb92f92126ef96d1eb787ccecf1236d7e119b66  $RUNNER_TEMP/fury.deb" | sha256sum -c -
-          sudo dpkg -i "$RUNNER_TEMP/fury.deb"
+      # Gemfury documents this address for push tokens. Its CLI expects an API token.
       - name: Publish to Gemfury
         env:
           FURY_TOKEN: ${{ secrets.GEMFURY_PUSH_TOKEN }}
-        run: fury push --public --account cjshell linux/dist/*
+        run: |
+          status=0
+          for package in linux/dist/*; do
+            curl -sS --fail-with-body -u "$FURY_TOKEN:" -F "package=@$package" https://push.fury.io/cjshell/ || status=1
+          done
+          exit "$status"
