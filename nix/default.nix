@@ -10,7 +10,7 @@ pkgs.stdenvNoCC.mkDerivation rec {
   pname = "cjsh";
   version = "2.0.3";
   src = pkgs.fetchurl {
-    url = "https://github.com/CadenFinley/cjsh/releases/download/v${version}/cjsh-v${version}-linux-musl-${cpu}.tar.gz";
+    url = "https://github.com/cjshell/cjsh/releases/download/v${version}/cjsh-v${version}-linux-musl-${cpu}.tar.gz";
     sha256 = {
       x86_64 = "ba038257e9af5451764b61ef27c0019264b50be4870a5c3d02c4f354d3501afd";
       arm64 = "ecbdcc6336b302a3a9dbae855526e3a426e7cfa1efb89cac5e6abaec91969f2a";
@@ -30,7 +30,7 @@ pkgs.stdenvNoCC.mkDerivation rec {
   '';
   meta = {
     description = "A POSIX shell with interactive completion and syntax highlighting";
-    homepage = "https://github.com/CadenFinley/cjsh";
+    homepage = "https://github.com/cjshell/cjsh";
     license = pkgs.lib.licenses.mit;
     platforms = builtins.attrNames targets;
     mainProgram = "cjsh";

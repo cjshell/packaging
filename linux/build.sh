@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 version=2.0.3
-base="https://github.com/CadenFinley/cjsh/releases/download/v$version"
+base="https://github.com/cjshell/cjsh/releases/download/v$version"
 # nFPM v2.49.2
 image=ghcr.io/goreleaser/nfpm@sha256:e99e1949b642d2062086ad5d26e83259ff063ee5e05d7dfec2d031af6d3e9c61
 work=$(mktemp -d)
