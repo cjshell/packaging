@@ -48,6 +48,9 @@ It needs a Gemfury push token in the `GEMFURY_PUSH_TOKEN` repository secret.
 Gemfury rejects a version that it already has. If an upload fails, run the workflow again to send the remaining files.
 The second run reports an error for each file that the first run sent.
 
+Gemfury makes the first upload of each package type private. Open the package in the Gemfury dashboard and make it public.
+Later versions stay public.
+
 ## Nix
 
 On x86-64 or ARM64 Linux, use Nix with a configured `nixpkgs` channel.
