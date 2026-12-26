@@ -1,6 +1,6 @@
 # Packages for cjsh
 
-This repository contains recipes for [CJ’s Shell](https://github.com/CadenFinley/cjsh).
+This repository contains recipes for [CJ’s Shell](https://github.com/cjshell/cjsh).
 For Homebrew, use [cjshell/tap](https://github.com/cjshell/homebrew-tap).
 
 ## Arch Linux
@@ -25,7 +25,7 @@ Follow the [AUR submission guide](https://wiki.archlinux.org/title/AUR_submissio
 
 ## Debian, Fedora, and Alpine Linux
 
-The build uses the static Linux binaries from [GitHub Releases](https://github.com/CadenFinley/cjsh/releases).
+The build uses the static Linux binaries from [GitHub Releases](https://github.com/cjshell/cjsh/releases).
 It verifies both archives against [the pinned checksums](linux/SHA256SUMS) before it runs nFPM.
 
 1. Install Docker, curl, tar, and shasum.

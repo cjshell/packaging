@@ -5,7 +5,7 @@ version: ${VERSION}
 release: 1
 maintainer: Caden Finley <caden@cadenfinley.com>
 description: A POSIX shell with interactive completion and syntax highlighting
-homepage: https://github.com/CadenFinley/cjsh
+homepage: https://github.com/cjshell/cjsh
 license: MIT
 contents:
   - src: cjsh
