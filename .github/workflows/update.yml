@@ -1,0 +1,62 @@
+name: Update cjsh
+# cjsh has no key for this repository, so this workflow looks for new releases.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.update.outputs.commit }}
+      version: ${{ steps.update.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ./update.sh
+          git diff --quiet && exit 0
+          version=$(sed -n 's/^version=//p' linux/build.sh)
+          # A branch from an earlier run shows that its checks failed. Start this workflow manually to try again.
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && git ls-remote --exit-code origin "refs/heads/update/v$version"; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am "Update cjsh to $version"
+          git push -f origin "HEAD:refs/heads/update/v$version"
+          echo "commit=$(git rev-parse HEAD)" >>"$GITHUB_OUTPUT"
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+  checks:
+    needs: update
+    if: needs.update.outputs.commit != ''
+    uses: ./.github/workflows/packages.yml
+    with:
+      ref: ${{ needs.update.outputs.commit }}
+  publish:
+    needs: [update, checks]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.update.outputs.commit }}
+          fetch-depth: 0
+      # A tag from this token starts no workflow, so start the publish workflow directly.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.update.outputs.version }}
+        run: |
+          git push --atomic origin HEAD:refs/heads/main "HEAD:refs/tags/v$VERSION-1" ":refs/heads/update/v$VERSION"
+          gh workflow run publish.yml --ref "v$VERSION-1"
