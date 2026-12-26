@@ -25,9 +25,16 @@ jobs:
             pacman -Syu --noconfirm --needed git cmake
             useradd -m builder
             cd /home/builder
-            cp /recipe/PKGBUILD .
+            cp /recipe/PKGBUILD /recipe/cjsh.install .
             runuser -u builder -- makepkg --printsrcinfo | diff -u /recipe/.SRCINFO -
             runuser -u builder -- env CMAKE_BUILD_PARALLEL_LEVEL=2 makepkg --noconfirm
+            rm -f cjsh-debug-*
+            for step in install reinstall; do
+              pacman -U --noconfirm cjsh-*.pkg.tar.*
+              test "$(grep -cx /usr/bin/cjsh /etc/shells)" = 1
+            done
+            pacman -R --noconfirm cjsh
+            test "$(grep -cx /usr/bin/cjsh /etc/shells)" = 0
           '
   linux:
     runs-on: ubuntu-24.04

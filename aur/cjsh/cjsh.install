@@ -1,0 +1,12 @@
+post_install() {
+    grep -qxF /usr/bin/cjsh /etc/shells || echo /usr/bin/cjsh >>/etc/shells
+}
+
+# Versions before 2.0.3 did not register the shell.
+post_upgrade() {
+    post_install
+}
+
+post_remove() {
+    sed -i '\|^/usr/bin/cjsh$|d' /etc/shells
+}

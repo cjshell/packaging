@@ -3,6 +3,7 @@ arch: ${ARCH}
 platform: linux
 version: ${VERSION}
 release: 1
+section: shells
 maintainer: Caden Finley <caden@cadenfinley.com>
 description: A POSIX shell with interactive completion and syntax highlighting
 homepage: https://github.com/cjshell/cjsh
@@ -16,3 +17,10 @@ contents:
     dst: /usr/share/licenses/cjsh/LICENSE
   - src: THIRD_PARTY_NOTICES
     dst: /usr/share/licenses/cjsh/THIRD_PARTY_NOTICES
+  # Debian policy requires the license at this path.
+  - src: LICENSE
+    dst: /usr/share/doc/cjsh/copyright
+    packager: deb
+scripts:
+  postinstall: post-install.sh
+  preremove: pre-remove.sh

@@ -20,7 +20,7 @@ makepkg -si
 For a release, update `pkgver` and reset `pkgrel` to 1.
 Verify the tag before you update the checksum with `makepkg -g`.
 Regenerate the metadata with `makepkg --printsrcinfo > .SRCINFO`.
-Copy both files into the existing AUR checkout after the checks pass.
+Copy both files and `cjsh.install` into the existing AUR checkout after the checks pass.
 Follow the [AUR submission guide](https://wiki.archlinux.org/title/AUR_submission_guidelines) to publish them.
 
 ## Debian, Fedora, and Alpine Linux
@@ -32,8 +32,21 @@ It verifies both archives against [the pinned checksums](linux/SHA256SUMS) befor
 2. Run `./linux/build.sh` to create DEB, RPM, and APK files in `linux/dist/` for x86-64 and ARM64.
 3. Run `./linux/test.sh` to test each package in an isolated container. Docker must support both architectures.
 
-These commands create local packages. They do not publish packages or configure update servers.
-For a release, update the version in [the build script](linux/build.sh) and the checksums together.
+These commands create local packages. The packages add `/usr/bin/cjsh` to `/etc/shells`.
+
+### Publish a release
+
+The [publish workflow](.github/workflows/publish.yml) uploads the packages to the `cjshell` account on [Gemfury](https://gemfury.com).
+It needs a Gemfury push token in the `GEMFURY_PUSH_TOKEN` repository secret.
+
+1. Update the version in [the build script](linux/build.sh).
+2. Copy the two `linux-musl` checksums from the `SHA256SUMS` file of the cjsh release into [the checksum file](linux/SHA256SUMS).
+3. Set `release` to 1 in [the package settings](linux/nfpm.yaml). If only the packaging changes, keep the version and increase `release`.
+4. Merge the change into `main`.
+5. Push a tag with the version and the release number, such as `v2.0.3-1`.
+
+Gemfury rejects a version that it already has. If an upload fails, run the workflow again to send the remaining files.
+The second run reports an error for each file that the first run sent.
 
 ## Nix
 
