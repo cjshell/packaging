@@ -3,6 +3,7 @@ pkgbase = cjsh
 	pkgver = 2.0.3
 	pkgrel = 1
 	url = https://github.com/cjshell/cjsh
+	install = cjsh.install
 	arch = x86_64
 	arch = aarch64
 	arch = armv7h

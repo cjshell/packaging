@@ -8,6 +8,7 @@ url="https://github.com/cjshell/cjsh"
 license=('MIT')
 depends=('gcc-libs' 'glibc')
 makedepends=('cmake' 'git')
+install=cjsh.install
 source=("git+$url.git#tag=v$pkgver")
 
 build() {

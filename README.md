@@ -20,7 +20,7 @@ makepkg -si
 For a release, update `pkgver` and reset `pkgrel` to 1.
 Verify the tag before you update the checksum with `makepkg -g`.
 Regenerate the metadata with `makepkg --printsrcinfo > .SRCINFO`.
-Copy both files into the existing AUR checkout after the checks pass.
+Copy both files and `cjsh.install` into the existing AUR checkout after the checks pass.
 Follow the [AUR submission guide](https://wiki.archlinux.org/title/AUR_submission_guidelines) to publish them.
 
 ## Debian, Fedora, and Alpine Linux
