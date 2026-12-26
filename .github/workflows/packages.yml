@@ -1,0 +1,42 @@
+name: Package checks
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  nix:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: |
+          docker run --rm --cpus=2 -v "$PWD/nix:/recipe:ro" \
+            nixos/nix@sha256:c6d705b3a31501522d4492c4c136d785618a593ea0f30a6be1cbf3e5d8e0fc90 \
+            nix-build /recipe --no-out-link -j 2 --cores 2
+  arch:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check Arch metadata and build from source
+        run: |
+          docker run --rm --cpus=2 -v "$PWD/aur/cjsh:/recipe:ro" archlinux:base-devel bash -ec '
+            pacman -Syu --noconfirm --needed git cmake
+            useradd -m builder
+            cd /home/builder
+            cp /recipe/PKGBUILD .
+            runuser -u builder -- makepkg --printsrcinfo | diff -u /recipe/.SRCINFO -
+            runuser -u builder -- env CMAKE_BUILD_PARALLEL_LEVEL=2 makepkg --noconfirm
+          '
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@v4
+        with:
+          platforms: arm64
+      - run: ./linux/build.sh
+      - run: ./linux/test.sh

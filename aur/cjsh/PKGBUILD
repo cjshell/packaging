@@ -1,0 +1,28 @@
+# Maintainer: Caden Finley <caden@cadenfinley.com>
+pkgname=cjsh
+pkgver=2.0.3
+pkgrel=1
+pkgdesc="A POSIX shell with interactive completion and syntax highlighting"
+arch=('x86_64' 'aarch64' 'armv7h' 'i686')
+url="https://github.com/CadenFinley/cjsh"
+license=('MIT')
+depends=('gcc-libs' 'glibc')
+makedepends=('cmake' 'git')
+source=("git+$url.git#tag=v$pkgver")
+
+build() {
+    export CJSH_RELEASE_TAG="v$pkgver"
+    cmake -S "$pkgname" -B build -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr -DCJSH_BUILD_TESTS=OFF
+    cmake --build build
+}
+
+check() {
+    build/cjsh --version | grep -F "cjsh v$pkgver "
+    test "$(build/cjsh -c 'echo hello')" = hello
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build
+}
+sha256sums=('329ac3b07c82e6d32ac44dae249df8f1d8c223ead561e339fdfb38eb88673300')

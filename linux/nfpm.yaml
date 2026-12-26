@@ -1,0 +1,18 @@
+name: cjsh
+arch: ${ARCH}
+platform: linux
+version: ${VERSION}
+release: 1
+maintainer: Caden Finley <caden@cadenfinley.com>
+description: A POSIX shell with interactive completion and syntax highlighting
+homepage: https://github.com/CadenFinley/cjsh
+license: MIT
+contents:
+  - src: cjsh
+    dst: /usr/bin/cjsh
+    file_info:
+      mode: 0755
+  - src: LICENSE
+    dst: /usr/share/licenses/cjsh/LICENSE
+  - src: THIRD_PARTY_NOTICES
+    dst: /usr/share/licenses/cjsh/THIRD_PARTY_NOTICES

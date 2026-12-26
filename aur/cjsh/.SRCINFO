@@ -1,0 +1,18 @@
+pkgbase = cjsh
+	pkgdesc = A POSIX shell with interactive completion and syntax highlighting
+	pkgver = 2.0.3
+	pkgrel = 1
+	url = https://github.com/CadenFinley/cjsh
+	arch = x86_64
+	arch = aarch64
+	arch = armv7h
+	arch = i686
+	license = MIT
+	makedepends = cmake
+	makedepends = git
+	depends = gcc-libs
+	depends = glibc
+	source = git+https://github.com/CadenFinley/cjsh.git#tag=v2.0.3
+	sha256sums = 329ac3b07c82e6d32ac44dae249df8f1d8c223ead561e339fdfb38eb88673300
+
+pkgname = cjsh
