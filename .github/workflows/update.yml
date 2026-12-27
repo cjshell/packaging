@@ -1,9 +1,6 @@
 name: Update cjsh
-# cjsh has no key for this repository, so this workflow looks for new releases.
+# The release workflow of cjsh starts this workflow.
 on:
-  schedule:
-    # GitHub skips many scheduled runs, so request one every ten minutes.
-    - cron: '8-59/10 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,10 +23,6 @@ jobs:
           ./update.sh
           git diff --quiet && exit 0
           version=$(sed -n 's/^version=//p' linux/build.sh)
-          # A branch from an earlier run shows that its checks failed. Start this workflow manually to try again.
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && git ls-remote --exit-code origin "refs/heads/update/v$version"; then
-            exit 0
-          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -am "Update cjsh to $version"

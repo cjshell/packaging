@@ -64,7 +64,7 @@ The [update workflow](#releases) changes [the Nix expression](nix/default.nix) f
 
 ## Releases
 
-The [update workflow](.github/workflows/update.yml) requests a check for a new cjsh release every ten minutes. GitHub can delay or skip these checks. For a new release, it does these steps:
+The [update workflow](.github/workflows/update.yml) starts when cjsh publishes a stable release. For a new release, it does these steps:
 
 1. Check the signature of the release checksums.
 2. Run `./update.sh` to change the version and the checksums in all recipes.
@@ -72,10 +72,8 @@ The [update workflow](.github/workflows/update.yml) requests a check for a new c
 4. Merge the change into `main`, and push the tag of the new packages.
 5. Start the publish workflow.
 
-To start the update immediately, run `gh workflow run update.yml -R cjshell/packaging`.
-If a check fails, the workflow keeps the change on an `update/` branch. The schedule does not try that version again.
-Correct the cause, and then start the workflow manually.
-
-GitHub stops the schedule after 60 days without a commit. Start the workflow manually then.
+To start the update by hand, run `gh workflow run update.yml -R cjshell/packaging`.
+If a check fails, the workflow keeps the change on an `update/` branch.
+Correct the cause, and then start the workflow by hand.
 
 Only the AUR needs a manual step. Another maintainer updates `cjsh-bin`.
