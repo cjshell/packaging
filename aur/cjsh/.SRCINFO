@@ -1,6 +1,6 @@
 pkgbase = cjsh
 	pkgdesc = A POSIX shell with interactive completion and syntax highlighting
-	pkgver = 2.0.3
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/cjshell/cjsh
 	install = cjsh.install
@@ -13,7 +13,7 @@ pkgbase = cjsh
 	makedepends = git
 	depends = gcc-libs
 	depends = glibc
-	source = git+https://github.com/cjshell/cjsh.git#tag=v2.0.3
-	sha256sums = 329ac3b07c82e6d32ac44dae249df8f1d8c223ead561e339fdfb38eb88673300
+	source = git+https://github.com/cjshell/cjsh.git#tag=v2.1.0
+	sha256sums = 94f3c61ff53f8353eee6a78ee6127fab4da09e4e1f5775a1c11d23b4ee90b658
 
 pkgname = cjsh

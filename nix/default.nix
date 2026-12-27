@@ -8,12 +8,12 @@ let
 in
 pkgs.stdenvNoCC.mkDerivation rec {
   pname = "cjsh";
-  version = "2.0.3";
+  version = "2.1.0";
   src = pkgs.fetchurl {
     url = "https://github.com/cjshell/cjsh/releases/download/v${version}/cjsh-v${version}-linux-musl-${cpu}.tar.gz";
     sha256 = {
-      x86_64 = "ba038257e9af5451764b61ef27c0019264b50be4870a5c3d02c4f354d3501afd";
-      arm64 = "ecbdcc6336b302a3a9dbae855526e3a426e7cfa1efb89cac5e6abaec91969f2a";
+      x86_64 = "433309fc0d1a66877328efe86a13de6e34c1fa263bfcaae35879bb376c3fa569";
+      arm64 = "8d420fd6702d1076892ba1be1e1745ae113c705ef3beac1d8ee858a0b627345b";
     }.${cpu};
   };
   # The release binary uses static linking and contains no debug symbols.
