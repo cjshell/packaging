@@ -64,7 +64,7 @@ The [update workflow](#releases) changes [the Nix expression](nix/default.nix) f
 
 ## Releases
 
-The [update workflow](.github/workflows/update.yml) looks for a new cjsh release each hour. For a new release, it does these steps:
+The [update workflow](.github/workflows/update.yml) requests a check for a new cjsh release every ten minutes. GitHub can delay or skip these checks. For a new release, it does these steps:
 
 1. Check the signature of the release checksums.
 2. Run `./update.sh` to change the version and the checksums in all recipes.
