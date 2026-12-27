@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-version=2.1.0
+version=2.2.0
 base="https://github.com/cjshell/cjsh/releases/download/v$version"
 # nFPM v2.49.2
 image=ghcr.io/goreleaser/nfpm@sha256:e99e1949b642d2062086ad5d26e83259ff063ee5e05d7dfec2d031af6d3e9c61

@@ -1,6 +1,6 @@
 # Maintainer: Caden Finley <caden@cadenfinley.com>
 pkgname=cjsh
-pkgver=2.1.0
+pkgver=2.2.0
 pkgrel=1
 pkgdesc="A POSIX shell with interactive completion and syntax highlighting"
 arch=('x86_64' 'aarch64' 'armv7h' 'i686')
@@ -26,4 +26,4 @@ check() {
 package() {
     DESTDIR="$pkgdir" cmake --install build
 }
-sha256sums=('94f3c61ff53f8353eee6a78ee6127fab4da09e4e1f5775a1c11d23b4ee90b658')
+sha256sums=('2acc5d79dd8568a7c910ef6d490c328aa037b9d7038a34076d19c6720d62fa31')
