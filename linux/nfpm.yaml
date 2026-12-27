@@ -13,6 +13,8 @@ contents:
     dst: /usr/bin/cjsh
     file_info:
       mode: 0755
+  - src: cjsh.1
+    dst: /usr/share/man/man1/cjsh.1
   - src: LICENSE
     dst: /usr/share/licenses/cjsh/LICENSE
   - src: THIRD_PARTY_NOTICES

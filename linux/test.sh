@@ -29,6 +29,7 @@ for cpu in amd64 arm64; do
         esac
         docker run --rm --network none --platform "linux/$cpu" -v "$PWD/dist:/packages:ro" \
             "$image" sh -ec "$install
+                test -s /usr/share/man/man1/cjsh.1
                 test -s /usr/share/licenses/cjsh/LICENSE
                 test -s /usr/share/licenses/cjsh/THIRD_PARTY_NOTICES
                 cjsh --version

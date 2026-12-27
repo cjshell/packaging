@@ -21,6 +21,7 @@ pkgs.stdenvNoCC.mkDerivation rec {
   dontStrip = true;
   installPhase = ''
     install -Dm755 cjsh "$out/bin/cjsh"
+    install -Dm644 -t "$out/share/man/man1" cjsh.1
     install -Dm644 -t "$out/share/licenses/cjsh" LICENSE THIRD_PARTY_NOTICES
   '';
   # NixOS needs this path before it accepts cjsh as a login shell.
