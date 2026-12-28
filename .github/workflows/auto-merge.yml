@@ -1,0 +1,59 @@
+name: Merge Caden's passing PRs
+
+on:
+  workflow_run:
+    workflows: ["Package checks"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: author-auto-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.event == 'pull_request' &&
+       github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Merge eligible pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == workflow_dispatch ]]; then
+            numbers=$(gh api --paginate "repos/$REPO/pulls?state=open&per_page=100" --jq '.[].number')
+          else
+            numbers=$(gh api "repos/$REPO/commits/$RUN_SHA/pulls" --jq '.[] | select(.state == "open") | .number')
+          fi
+          for number in $numbers; do
+            pr=$(gh api "repos/$REPO/pulls/$number")
+            if ! jq -e '.state == "open" and .user.login == "CadenFinley" and .base.ref == "main" and (.draft | not)' <<<"$pr" >/dev/null; then
+              continue
+            fi
+            head=$(jq -r '.head.sha' <<<"$pr")
+            if [[ "$EVENT_NAME" != workflow_dispatch && "$head" != "$RUN_SHA" ]]; then
+              continue
+            fi
+            ci=$(gh api "repos/$REPO/actions/workflows/packages.yml/runs?event=pull_request&head_sha=$head&status=success&per_page=1" --jq '.workflow_runs | length')
+            if [[ "$ci" != 1 ]]; then
+              continue
+            fi
+            freshness=$(gh api "repos/$REPO/compare/main...$head" --jq .status)
+            if [[ "$freshness" != ahead ]]; then
+              continue
+            fi
+            state=$(gh pr view "$number" --repo "$REPO" --json mergeStateStatus --jq .mergeStateStatus)
+            if [[ "$state" != CLEAN ]]; then
+              continue
+            fi
+            gh api -X PUT "repos/$REPO/pulls/$number/merge" -f merge_method=squash -f sha="$head"
+          done
