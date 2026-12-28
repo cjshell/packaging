@@ -57,3 +57,46 @@ jobs:
           platforms: arm64
       - run: ./linux/build.sh
       - run: ./linux/test.sh
+  macports:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - name: Install MacPorts
+        run: |
+          pkg="MacPorts-2.12.7-15-Sequoia.pkg"
+          sha="87b2e87ed7adc4aca947b42eb7ff991614cc0edfccb486237f2bbc75f28aae63"
+          curl -fLsS --retry 3 "https://github.com/macports/macports-base/releases/download/v2.12.7/$pkg" -o "/tmp/$pkg"
+          printf '%s  /tmp/%s\n' "$sha" "$pkg" | shasum -a 256 -c -
+          sudo installer -pkg "/tmp/$pkg" -target /
+          rm -f "/tmp/$pkg"
+          echo "/opt/local/bin" >>"$GITHUB_PATH"
+          echo "/opt/local/sbin" >>"$GITHUB_PATH"
+      - name: Sync ports tree and index local repository
+        run: |
+          sudo port -N selfupdate
+          repo=/tmp/macports-repo
+          rm -rf "$repo"
+          cp -R macports "$repo"
+          chmod -R a+rX "$repo"
+          (cd "$repo" && portindex)
+          sources=/opt/local/etc/macports/sources.conf
+          sudo sh -c "printf 'file://%s\n' '$repo' | cat - '$sources' > '$sources.tmp' && mv '$sources.tmp' '$sources'"
+      - name: Lint, test, and install cjsh port
+        run: |
+          version=$(sed -n 's/^version=//p' linux/build.sh)
+          lint_output=$(port lint --nitpick cjsh 2>&1)
+          printf '%s\n' "$lint_output"
+          printf '%s\n' "$lint_output" | grep -F "0 errors and 0 warnings found."
+          sudo port -N test cjsh
+          sudo port -N install cjsh
+          port contents cjsh
+          /opt/local/bin/cjsh --version | grep -F "cjsh v$version "
+          test "$(/opt/local/bin/cjsh -c 'echo hello')" = hello
+          test -f /opt/local/share/man/man1/cjsh.1.gz
+          test -f /opt/local/share/licenses/cjsh/LICENSE
+          test -f /opt/local/share/licenses/cjsh/THIRD_PARTY_NOTICES
+          sudo port -N uninstall cjsh

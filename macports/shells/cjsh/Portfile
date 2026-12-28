@@ -1,0 +1,52 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem              1.0
+PortGroup               github 1.0
+PortGroup               cmake 1.1
+
+github.setup            cjshell cjsh 2.2.0 v
+github.tarball_from     releases
+revision                0
+
+distname                ${name}-v${version}-source
+worksrcdir              ${name}-${version}
+
+categories              shells
+installs_libs           no
+license                 MIT
+maintainers             {@CadenFinley cadenfinley.com:caden} \
+                        openmaintainer
+
+description             A POSIX shell with interactive completion and syntax highlighting
+long_description        CJ's Shell (cjsh) is a POSIX-compatible shell with \
+                        interactive completion, syntax highlighting, and a \
+                        built-in line editor.
+
+checksums               rmd160  0d3e59f0dba92eb5badedc706b4ecde15de2b357 \
+                        sha256  7dad8ea942de8b4e413c5d9797fe077970701d9c32062d092b6978f31dc116c9 \
+                        size    3434244
+
+compiler.c_standard     2011
+compiler.cxx_standard   2017
+
+cmake.build_type        Release
+
+configure.args-append   -DCJSH_BUILD_TESTS=OFF \
+                        -DCJSH_USE_CCACHE=OFF
+
+test.run                yes
+test {
+    system -W ${cmake.build_dir} "./cjsh --version | grep -Fq 'cjsh v${version} '"
+    system -W ${cmake.build_dir} {test "$(./cjsh -c 'echo hello')" = hello}
+}
+
+github.livecheck.regex  {([0-9.]+)}
+
+notes "
+To make ${name} your login shell, run these commands:
+
+    sudo sh -c 'echo ${prefix}/bin/${name} >> /etc/shells'
+    chsh -s ${prefix}/bin/${name}
+
+Before you uninstall ${name}, change your login shell back.
+"
