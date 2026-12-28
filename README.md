@@ -51,6 +51,25 @@ The second run reports an error for each file that the first run sent.
 Gemfury makes the first upload of each package type private. Open the package in the Gemfury dashboard and make it public.
 Later versions stay public.
 
+## MacPorts
+
+The [Portfile](macports/shells/cjsh/Portfile) builds the release source archive on macOS and checks its checksums.
+
+1. Install [MacPorts](https://www.macports.org/install.php) and Xcode Command Line Tools.
+2. Run `portindex` inside the `macports` directory of this repository.
+3. Add `file:///PATH/TO/packaging/macports` above the default rsync line in `/opt/local/etc/macports/sources.conf`.
+   Replace `/PATH/TO/packaging` with the path to your local clone.
+4. Install the port.
+
+```sh
+sudo port install cjsh
+```
+
+The port does not change `/etc/shells`.
+Follow the notes that MacPorts prints after installation to register `/opt/local/bin/cjsh` as a login shell.
+
+The [update workflow](#releases) changes the Portfile for each release.
+
 ## Nix
 
 On x86-64 or ARM64 Linux, use Nix with a configured `nixpkgs` channel.
