@@ -2,6 +2,7 @@
 
 This repository contains recipes for [CJ’s Shell](https://github.com/cjshell/cjsh).
 For Homebrew, use [cjshell/tap](https://github.com/cjshell/homebrew-tap).
+For instructions on packaging cjsh for another distribution or package manager, see [PACKAGING.md](PACKAGING.md).
 
 ## Arch Linux
 
