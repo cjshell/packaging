@@ -93,9 +93,10 @@ jobs:
           printf '%s\n' "$lint_output" | grep -F "0 errors and 0 warnings found."
           sudo port -N test cjsh
           sudo port -N install cjsh
+          port contents cjsh
           /opt/local/bin/cjsh --version | grep -F "cjsh v$version "
           test "$(/opt/local/bin/cjsh -c 'echo hello')" = hello
-          test -f /opt/local/share/man/man1/cjsh.1
+          test -f /opt/local/share/man/man1/cjsh.1.gz
           test -f /opt/local/share/licenses/cjsh/LICENSE
           test -f /opt/local/share/licenses/cjsh/THIRD_PARTY_NOTICES
           sudo port -N uninstall cjsh
