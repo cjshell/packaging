@@ -36,15 +36,8 @@ configure.args-append   -DCJSH_BUILD_TESTS=OFF \
 
 test.run                yes
 test {
-    set cjsh_bin ${cmake.build_dir}/cjsh
-    set ver [exec ${cjsh_bin} --version]
-    if {[string first "cjsh v${version} " ${ver}] < 0} {
-        return -code error "unexpected version output: ${ver}"
-    }
-    set out [exec ${cjsh_bin} -c "echo hello"]
-    if {${out} ne "hello"} {
-        return -code error "unexpected command output: ${out}"
-    }
+    system -W ${cmake.build_dir} "./cjsh --version | grep -Fq 'cjsh v${version} '"
+    system -W ${cmake.build_dir} {test "$(./cjsh -c 'echo hello')" = hello}
 }
 
 github.livecheck.regex  {([0-9.]+)}
