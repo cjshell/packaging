@@ -4,7 +4,7 @@ PortSystem              1.0
 PortGroup               github 1.0
 PortGroup               cmake 1.1
 
-github.setup            cjshell cjsh 2.2.0 v
+github.setup            cjshell cjsh 2.2.1 v
 github.tarball_from     releases
 revision                0
 
@@ -22,9 +22,9 @@ long_description        CJ's Shell (cjsh) is a POSIX-compatible shell with \
                         interactive completion, syntax highlighting, and a \
                         built-in line editor.
 
-checksums               rmd160  0d3e59f0dba92eb5badedc706b4ecde15de2b357 \
-                        sha256  7dad8ea942de8b4e413c5d9797fe077970701d9c32062d092b6978f31dc116c9 \
-                        size    3434244
+checksums               rmd160  c2609df4014b5f549cf0fe745aa97e4b61a0befa \
+                        sha256  619daf67618d0e3f618f7fadb76327ae699df91ea6b1ecd61b0032ca01ad78cf \
+                        size    3631192
 
 compiler.c_standard     2011
 compiler.cxx_standard   2017
